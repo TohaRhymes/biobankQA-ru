@@ -128,8 +128,8 @@
     },
     {
       "path": "benchmark/scripts/compare_iterations.py",
-      "bytes": 17237,
-      "sha256": "73b1ed2f9873567ba724e5f9e20acc4ce48ca823222d21ee521c2a747d029fde"
+      "bytes": 17348,
+      "sha256": "f2d784391a362ab75b6b440d6b6c5a52bda1b07da35bbceb97d868c9fa8af68d"
     },
     {
       "path": "benchmark/scripts/export_for_experts_rag.py",
@@ -338,8 +338,8 @@
     },
     {
       "path": "figures/article/Suppl_Fig_5.png",
-      "bytes": 288444,
-      "sha256": "33a368cb7fc064445001c0b605657dbbce55eaad13d7f27cd23cd82e69c7b280"
+      "bytes": 312984,
+      "sha256": "e859fe59f49ff951278ae5a082a3ee0d1b1e8065cc176272b6ecb362c1465f90"
     },
     {
       "path": "figures/article/make_fig1.py",

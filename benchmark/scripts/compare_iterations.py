@@ -254,10 +254,10 @@ def _plot(report: dict, per_iter: dict[str, dict] | None = None) -> None:
 
     AXIS_SHORT = {
         "completeness": "полнота",
-        "safety": "мед.\nбезопасн.",
-        "sop_applicability": "СОП",
-        "uncertainty_handling": "неопред.",
-        "hallucination_severity": "галлюц.",
+        "safety": "безопасность",
+        "sop_applicability": "применимость\nв формате СОП",
+        "uncertainty_handling": "признание\nнеопределённости",
+        "hallucination_severity": "тяжесть\nгаллюцинаций",
     }
     axis_labels = [AXIS_SHORT.get(a, a.replace("_", "\n")) for a in AXES]
 
@@ -311,7 +311,7 @@ def _plot(report: dict, per_iter: dict[str, dict] | None = None) -> None:
               bbox_to_anchor=(0.5, -0.28), ncol=len(iters))
     ax.set_xticks(x)
     ax.set_xticklabels(axis_labels, rotation=0, ha="center")
-    ax.set_ylabel("Оценка коллегии судей (шкала критерия)")
+    ax.set_ylabel("Оценка коллегии судей,\nбаллы по критерию")
     ax.set_ylim(bottom=0)
     ax.grid(True, axis="y", alpha=0.25, linestyle="--")
     ax.set_axisbelow(True)
