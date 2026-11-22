@@ -328,8 +328,13 @@
     },
     {
       "path": "figures/article/Suppl_Fig_3.png",
-      "bytes": 186108,
-      "sha256": "448c0249e67a20b551858781f546609e793f3d4f4b54479227c93aacbbaa4c1c"
+      "bytes": 263443,
+      "sha256": "782aa8cbd7e5abc7ead9b67e69ac4bd45b793a35c158ab45dd43c6eaca3d9bdd"
+    },
+    {
+      "path": "figures/article/Suppl_Fig_3.svg",
+      "bytes": 50820,
+      "sha256": "d9674896e0313d94a6c4528e6753979e930c1622fe4c8378579e7a27d50952b9"
     },
     {
       "path": "figures/article/Suppl_Fig_4.png",
@@ -350,6 +355,11 @@
       "path": "figures/article/make_fig2.py",
       "bytes": 2275,
       "sha256": "42c8a1cf755618f6da587705c7d43d82279bcea58f13da0f59a0bbfb6ea911e6"
+    },
+    {
+      "path": "figures/article/make_suppl_fig3.py",
+      "bytes": 2897,
+      "sha256": "6e8a437dbba5e1fd2f6625f836bb6c7cd58f6681eda3b01edd26ebd868aad8b3"
     },
     {
       "path": "prompts/current_direct.py",
