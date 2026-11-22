@@ -22,7 +22,7 @@ for i, (mode, label, color) in enumerate([("cb", "closed-book", "#5471aa"), ("ra
             xerr=[v - lo, hi - v], error_kw=dict(ecolor="black", elinewidth=0.9, capsize=2.5))
     for p, m, l, u in zip(pos, v, lo, hi):
         ax.text(u + 0.01, p, f"{m:.2f} [{l:.2f}–{u:.2f}]", va="center", fontsize=7.5)
-ax.set_yticks(y, models); ax.invert_yaxis(); ax.set_xlim(0, 1.25)
+ax.set_yticks(y, [m.replace("qwen/", "").replace("deepseek/", "") for m in models]); ax.invert_yaxis(); ax.set_xlim(0, 1.25)
 ax.set_xlabel("F1-мера на заданиях MSQ (упорядочено по RAG)")
 ax.grid(True, axis="x", alpha=0.25, linestyle="--"); ax.set_axisbelow(True)
 ax.legend(loc="upper left", bbox_to_anchor=(1.02, 1.0), borderaxespad=0, frameon=False)
