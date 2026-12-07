@@ -1,16 +1,17 @@
-# Data and research materials: license status
+# Data and research materials: license
 
-The MIT license in `LICENSE` applies only to software code in `benchmark/` and
-`code/`. It does not cover the benchmark questions, prompt wording, rubrics, model
-responses, expert ratings, result tables, figures, manuscript files, or the
-parsed source corpus and its metadata.
+Software code in `benchmark/` and `code/` is licensed under the MIT license (`LICENSE`).
 
-No reuse license is granted for those research materials in this release. They
-remain subject to the rights of their respective authors and source owners
-while permissions are being confirmed. In particular, the presence of parsed
-passages in this repository does not grant permission to redistribute or reuse
-the underlying third-party material.
+All original study materials in this repository are licensed under
+**Creative Commons Attribution 4.0 International (CC BY 4.0)**; the full text
+is in `LICENSE-DATA-CC-BY-4.0.txt`. This covers the benchmark questions and
+answer keys (`questions/`), the pseudonymized model answers, judge scores and
+expert ratings (`data/`), result tables (`expected/`, `results/`), figures
+(`figures/`), and prompt templates (`prompts/`, `documentation/`).
 
-CC BY 4.0 is a possible license for original study materials if all relevant
-authors and rights holders authorize it. It is not applied by this file and
-does not cover third-party material without separate permission.
+Copyright holders / attribution line: [AUTHORS: to be added after the journal publication]
+
+The license does not cover third-party material. The source documents used for
+retrieval (ISBER guidelines, the monograph, journal articles) and their parsed
+text are not part of this repository and remain under their owners' rights.
+Expert ratings are published under the pseudonyms `expert_1` and `expert_2`.

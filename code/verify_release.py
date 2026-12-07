@@ -18,6 +18,8 @@ SECRET = re.compile(
 )
 EMAIL = re.compile(rb"(?i)[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}")
 PRIVATE_LINK = re.compile(rb"https?://(?:docs|drive)\.google\.com/")
+PUBLISHED_DATA = {f"data/{n}.jsonl" for n in (
+    "tasks", "candidate_answers", "judge_scores", "annotations", "iteration_diagnostics")}
 LOCAL_PATH = re.compile(rb"/" + rb"Users" + rb"/[^\s\"']+")
 
 
@@ -60,12 +62,14 @@ def verify(root=ROOT):
             assert not PRIVATE_LINK.search(content), ("private Drive link", rel)
             assert not LOCAL_PATH.search(content), ("local absolute path", rel)
             assert not EMAIL.search(content), ("email address", rel)
-    for rel in ("data", "benchmark/outputs", "benchmark/rag/index", "manuscript"):
+    for rel in ("benchmark/outputs", "benchmark/rag/index", "manuscript"):
         assert not (root / rel).exists(), ("withheld artifacts", rel)
     forbidden = {".jsonl", ".xlsx", ".xls", ".docx", ".pdf", ".pkl", ".npy", ".zip"}
     for rel in allowed:
-        if rel == "questions/biobankqa_v0.jsonl":
-            continue  # the published benchmark questions with answer keys
+        if rel == "questions/biobankqa_v0.jsonl" or rel in PUBLISHED_DATA:
+            continue  # published questions and pseudonymized study data
+        if rel.startswith("figures/article/") and rel.endswith(".pdf"):
+            continue  # vector figures
         assert Path(rel).suffix.lower() not in forbidden, ("withheld artifact format", rel)
     return count
 

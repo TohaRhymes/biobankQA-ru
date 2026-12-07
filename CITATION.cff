@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, please cite it. Authors and the article reference will be added after the journal publication."
+title: "biobankQA-RU: benchmark of Russian-language LLMs on biobanking tasks"
+authors:
+  - name: "[AUTHORS: to be added after the journal publication]"
+license: CC-BY-4.0
+repository-code: "https://github.com/TohaRhymes/biobankQA-ru"

@@ -34,14 +34,28 @@ class ReleaseAcceptance(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             copy = Path(temp) / "candidate"
             shutil.copytree(ROOT, copy, ignore=shutil.ignore_patterns(".git", "__pycache__"))
-            (copy / "data").mkdir()
-            (copy / "data/tasks.jsonl").write_text("{}\n")
+            (copy / "data").mkdir(exist_ok=True)
+            (copy / "data/private_extra.jsonl").write_text("{}\n")
             with self.assertRaises(AssertionError):
                 verify(copy)
 
-    def test_reproduction_explains_withheld_inputs(self):
-        result = subprocess.run([sys.executable, str(ROOT / "code/reproduce.py")],
-                                capture_output=True, text=True)
+    def test_reproduction_passes_on_published_data(self):
+        try:
+            import numpy, scipy  # noqa: F401
+        except ImportError:
+            self.skipTest("numpy/scipy not installed")
+        with tempfile.TemporaryDirectory() as temp:
+            result = subprocess.run([sys.executable, str(ROOT / "code/reproduce.py"),
+                                     "--out", temp, "--no-plots"], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr[-500:])
+        self.assertIn("PASS", result.stdout)
+
+    def test_reproduction_explains_missing_data(self):
+        with tempfile.TemporaryDirectory() as temp:
+            copy = Path(temp) / "candidate"
+            shutil.copytree(ROOT, copy, ignore=shutil.ignore_patterns(".git", "__pycache__", "data"))
+            result = subprocess.run([sys.executable, str(copy / "code/reproduce.py")],
+                                    capture_output=True, text=True)
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("withheld evaluation inputs", result.stderr)
         self.assertNotIn("Traceback", result.stderr)

@@ -1,7 +1,9 @@
 # Rights and release status
 
-This reduced package contains code, prompt templates, corpus metadata, reported aggregate results, and figures. The benchmark questions and multiple-choice answer keys (`questions/`) are published. Model responses, item-level records, retrieval artifacts, source corpus, and manuscript documents are withheld.
+Released: code, prompt templates, benchmark questions with answer keys (`questions/`), pseudonymized model answers, judge scores and expert ratings (`data/`), reported result tables, and figures.
 
-The MIT license applies only to software code in `benchmark/` and `code/`. No reuse license is granted for the remaining research materials; their respective authors and source owners retain their rights. Repository visibility does not change those terms.
+Not released: the source corpus and its parsed text, the retrieval index and caches, raw provider traces, and manuscript documents.
 
-This repository was created from a clean file export with a single initial commit. No earlier research history is included. The withheld inputs must remain in a separate private repository.
+Licenses: MIT for code in `benchmark/` and `code/`; CC BY 4.0 for all other original materials (see `DATA-LICENSE.md`). Author and copyright-holder names are intentionally left as a placeholder until the journal publication: [AUTHORS: to be added after the journal publication].
+
+Withheld inputs must remain in a separate private repository.
