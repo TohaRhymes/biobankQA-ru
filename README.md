@@ -2,11 +2,12 @@
 
 This reduced release accompanies the biobankQA-RU study. It contains the research pipeline, prompt templates, analysis code, reported numerical tables, and figures.
 
-The 47 multiple-choice questions and 14 open situational tasks, with answer keys for the multiple-choice questions, are published in `questions/`. Saved model responses, item-level expert and judge records, retrieval caches, the parsed corpus, the prebuilt index, and manuscript documents are withheld and must not be added to this repository.
+The 47 multiple-choice questions and 14 open situational tasks, with answer keys for the multiple-choice questions, are published in `questions/`. Model answers, judge scores and expert ratings (pseudonymized as `expert_1`/`expert_2`) are published in `data/`. The source corpus, retrieval caches, the prebuilt index, raw provider traces, and manuscript documents are withheld and must not be added to this repository.
 
 ## Contents
 
 - `benchmark/`: generation, retrieval, parsing, judging, export, and analysis code.
+- `data/`: `tasks.jsonl`, `candidate_answers.jsonl` (all model answers, Direct and RAG), `judge_scores.jsonl`, `annotations.jsonl` (expert ratings), `iteration_diagnostics.jsonl` — inputs of `code/reproduce.py`.
 - `questions/`: the benchmark questions and answer keys (`biobankqa_v0.jsonl`, with a field description in `questions/README.md`).
 - `prompts/` and `documentation/`: prompt templates and corpus metadata.
 - `code/`: offline analysis code and release checks.
@@ -27,10 +28,10 @@ python code/test_release.py
 
 ## Reproduction and model runs
 
-Questions are public, but full numerical reproduction and generation also require the withheld inputs (model responses, parsed corpus, retrieval index) and are unavailable from this reduced release alone. `code/reproduce.py` preserves the original analysis and exits with an explanation when those inputs are absent. The saved `results/reproduced/validation.json` describes the original full-data run; it is not a validation of a new run from this release.
+Numerical reproduction of the reported tables runs offline from `data/` (`python code/reproduce.py --out OUT --no-plots`; requires `requirements.txt`) and ends with `PASS` after checking 1350 reference cells and 1068 F1/EM recomputations. New model generation additionally needs the withheld corpus, retrieval index and provider credentials. `code/reproduce.py` exits with an explanation when `data/` is absent.
 
 The analysis dependencies are in `requirements.txt`; pipeline dependencies are in `requirements-pipeline.txt`. Model scripts additionally require provider credentials supplied locally through environment variables. Run any experiments with private inputs in a separate private checkout. Hosted model aliases and provider behavior may change, so new generation can differ from the study outputs.
 
 ## License
 
-The MIT license applies to software code in `benchmark/` and `code/`. Research materials have no reuse license in this release; see `DATA-LICENSE.md` and `RIGHTS-STATUS.md`.
+MIT for software code in `benchmark/` and `code/`; CC BY 4.0 for the other original materials. Authors and copyright holders will be added after the journal publication; see `DATA-LICENSE.md`, `RIGHTS-STATUS.md` and `CITATION.cff`.

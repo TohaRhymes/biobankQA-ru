@@ -28,3 +28,5 @@ __pycache__/
 
 # published benchmark questions
 !questions/biobankqa_v0.jsonl
+!data/*.jsonl
+!figures/article/*.pdf
