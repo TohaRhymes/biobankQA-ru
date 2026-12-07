@@ -1,5 +1,5 @@
 {
-  "status": "reduced code-and-results release; evaluation inputs withheld",
+  "status": "code, reported results, figures and benchmark questions; model responses and corpus withheld",
   "files": [
     {
       "path": ".gitignore",
@@ -8,8 +8,8 @@
     },
     {
       "path": "DATA-LICENSE.md",
-      "bytes": 886,
-      "sha256": "6cd2e56d5c345eff5178f68d32db9f1d43dbc2149e7f4c44785ce81b33cb04a3"
+      "bytes": 891,
+      "sha256": "2b42f1831845007b2b0ff4f7a9495776699a5ea28221c1ca342ef81ae115d518"
     },
     {
       "path": "LICENSE",
@@ -18,13 +18,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 2484,
-      "sha256": "d30fe38d9686a18e7ee3e1f8dbcde1d1b4a934e00a9b03521d4a1752a3cfd7e2"
+      "bytes": 2689,
+      "sha256": "d145ed3b27f80fd720a49f8e0f6a030f44d59d08d4bad11c55aaceaa708c135c"
     },
     {
       "path": "RIGHTS-STATUS.md",
-      "bytes": 732,
-      "sha256": "eb571b27dd19306395b6577947c9c30c463a033c75bd2393238d1af6989cc458"
+      "bytes": 787,
+      "sha256": "9b1d67314e713de34e01fac8978e44c36fbeab443f80210f685c65a39f0977d5"
     },
     {
       "path": "benchmark/__init__.py",
@@ -223,13 +223,13 @@
     },
     {
       "path": "code/test_release.py",
-      "bytes": 2110,
-      "sha256": "275d7a587e002b80a4b92959665f3cdcbc514072adf47b92c506d3fd84b8d224"
+      "bytes": 2142,
+      "sha256": "f6fd85e35b2d3a64828cbc0545eef4f8c17d873a475e358144bc650dbd3e2f71"
     },
     {
       "path": "code/verify_release.py",
-      "bytes": 3144,
-      "sha256": "9086be2cafaf7a90f5d63a458b47cba0cbd1f4d5f47ee9f2985332311acbf30b"
+      "bytes": 3269,
+      "sha256": "8ca8c9e9f127158e70ea1646a285767074c2fd4fc61f865cf934af4e1c279ac7"
     },
     {
       "path": "documentation/archived-prompts.md",
@@ -400,6 +400,16 @@
       "path": "prompts/judge_scoring.py",
       "bytes": 12793,
       "sha256": "6b7d4b31981505afd161745e39183f9567a6ff1d9f24e6033af383826aa16650"
+    },
+    {
+      "path": "questions/README.md",
+      "bytes": 1086,
+      "sha256": "b05241b108bbd4c85f18b313c051b36e45d4b789c56f7e53e4fb5cd034e04d74"
+    },
+    {
+      "path": "questions/biobankqa_v0.jsonl",
+      "bytes": 74138,
+      "sha256": "f6bf09427225eec1bcc1d118dd79021a3c2199231a10537f8788ed34af6097aa"
     },
     {
       "path": "requirements-pipeline.txt",

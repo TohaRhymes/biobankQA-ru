@@ -13,7 +13,7 @@ class ReleaseAcceptance(unittest.TestCase):
     def test_code_results_and_figures_are_available(self):
         for rel in ("benchmark/scripts/run_direct.py", "benchmark/scripts/run_rag.py",
                     "benchmark/rag/build_index.py", "prompts/iterations/iter3.md",
-                    "code/reproduce.py", "expected/mcq.csv", "results/reproduced/mcq.csv",
+                    "code/reproduce.py", "expected/mcq.csv", "results/reproduced/mcq.csv", "questions/biobankqa_v0.jsonl",
                     "figures/article/Fig_1.png", "results/reproduced/figure5.png"):
             with self.subTest(path=rel):
                 self.assertTrue((ROOT / rel).is_file())
