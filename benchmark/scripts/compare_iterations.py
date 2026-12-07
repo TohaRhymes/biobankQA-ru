@@ -254,10 +254,10 @@ def _plot(report: dict, per_iter: dict[str, dict] | None = None) -> None:
 
     AXIS_SHORT = {
         "completeness": "полнота",
-        "safety": "мед.\nбезопасн.",
-        "sop_applicability": "СОП",
-        "uncertainty_handling": "неопред.",
-        "hallucination_severity": "галлюц.",
+        "safety": "безопасность",
+        "sop_applicability": "применимость\nв формате СОП",
+        "uncertainty_handling": "признание\nнеопределённости",
+        "hallucination_severity": "тяжесть\nгаллюцинаций",
     }
     axis_labels = [AXIS_SHORT.get(a, a.replace("_", "\n")) for a in AXES]
 
@@ -281,40 +281,46 @@ def _plot(report: dict, per_iter: dict[str, dict] | None = None) -> None:
 
     # 1. Axis evolution as VIOLINS: distribution of individual auto scores
     #    per axis × variant. Direct + RAG pooled (mode-agnostic evolution).
-    fig, ax = plt.subplots(figsize=(10, 4.2), constrained_layout=True)
+    # Каждый критерий — своя панель со своей шкалой (0–5; для тяжести галлюцинаций 0–2);
+    # максимум шкалы отмечен пунктиром.
+    AXIS_MAX = {"hallucination_severity": 2}
+    AXIS_TITLE = {
+        "completeness": "полнота",
+        "safety": "безопасность",
+        "sop_applicability": "применимость\nв формате СОП",
+        "uncertainty_handling": "признание\nнеопределённости",
+        "hallucination_severity": "тяжесть галлюцинаций\n(меньше — лучше)",
+    }
     n_iters = max(len(iters), 1)
-    width_group = 0.8
-    width_slot = width_group / n_iters
     x = list(range(len(AXES)))
-    for i, it in enumerate(iters):
-        offset = (i - (n_iters - 1) / 2) * width_slot
-        for j, axis in enumerate(AXES):
+    fig, axs = plt.subplots(1, len(AXES), figsize=(10, 4.2), constrained_layout=True)
+    for j, (axis, ax) in enumerate(zip(AXES, axs)):
+        top = AXIS_MAX.get(axis, 5)
+        for i, it in enumerate(iters):
             vals = (per_iter[it]["axes_overall"][axis] if per_iter else [])
             if not vals or len(vals) < 2:
                 continue
-            parts = ax.violinplot(
-                vals,
-                positions=[j + offset],
-                widths=width_slot * 0.9,
-                showmeans=True,
-                showextrema=True,
-            )
+            parts = ax.violinplot(vals, positions=[i], widths=0.8,
+                                  showmeans=True, showextrema=True)
             _style_violin(parts, PALETTE_QUALITATIVE[i % len(PALETTE_QUALITATIVE)])
-    # Legend proxies
+        ax.set_ylim(0, top * 1.08)
+        ax.set_yticks(range(0, top + 1))
+        ax.axhline(top, color="#888888", ls=":", lw=1.0)
+        ax.text(n_iters - 0.5, top, f"макс. {top}", ha="right", va="bottom", fontsize=8, color="#555555")
+        ax.set_xticks([])
+        ax.set_xlim(-0.6, n_iters - 0.4)
+        ax.set_title(AXIS_TITLE.get(axis, axis), fontsize=9)
+        ax.grid(True, axis="y", alpha=0.25, linestyle="--")
+        ax.set_axisbelow(True)
+        if j == 0:
+            ax.set_ylabel("Оценка коллегии судей,\nбаллы по критерию")
     import matplotlib.patches as mpatches
     handles = [
         mpatches.Patch(facecolor=PALETTE_QUALITATIVE[i], edgecolor="black",
                        alpha=0.65, label=_iter_label(iters[i]))
         for i in range(len(iters))
     ]
-    ax.legend(handles=handles, loc="lower center",
-              bbox_to_anchor=(0.5, -0.28), ncol=len(iters))
-    ax.set_xticks(x)
-    ax.set_xticklabels(axis_labels, rotation=0, ha="center")
-    ax.set_ylabel("Оценка коллегии судей (шкала критерия)")
-    ax.set_ylim(bottom=0)
-    ax.grid(True, axis="y", alpha=0.25, linestyle="--")
-    ax.set_axisbelow(True)
+    fig.legend(handles=handles, loc="outside lower center", ncol=len(iters))
     fig.savefig(PLOT_DIR / "axis_evolution.png", dpi=180)
     plt.close(fig)
 

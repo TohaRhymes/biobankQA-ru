@@ -64,6 +64,8 @@ def verify(root=ROOT):
         assert not (root / rel).exists(), ("withheld artifacts", rel)
     forbidden = {".jsonl", ".xlsx", ".xls", ".docx", ".pdf", ".pkl", ".npy", ".zip"}
     for rel in allowed:
+        if rel == "questions/biobankqa_v0.jsonl":
+            continue  # the published benchmark questions with answer keys
         assert Path(rel).suffix.lower() not in forbidden, ("withheld artifact format", rel)
     return count
 

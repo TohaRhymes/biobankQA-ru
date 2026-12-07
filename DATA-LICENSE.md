@@ -1,7 +1,7 @@
 # Data and research materials: license status
 
 The MIT license in `LICENSE` applies only to software code in `benchmark/` and
-`code/`. It does not cover research questions, prompt wording, rubrics, model
+`code/`. It does not cover the benchmark questions, prompt wording, rubrics, model
 responses, expert ratings, result tables, figures, manuscript files, or the
 parsed source corpus and its metadata.
 
