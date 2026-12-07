@@ -25,3 +25,6 @@ __pycache__/
 *.pkl
 *.npy
 *.zip
+
+# published benchmark questions
+!questions/biobankqa_v0.jsonl
