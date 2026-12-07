@@ -11,7 +11,7 @@ __pycache__/
 */mpl-cache/
 
 # Withheld evaluation inputs and generated intermediate artifacts
-/data/
+/data/*
 /benchmark/outputs/
 /benchmark/rag/index/
 /manuscript/
